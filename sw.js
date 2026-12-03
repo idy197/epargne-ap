@@ -1,5 +1,5 @@
 /* Service worker : l'app marche hors ligne. Change VERSION à chaque mise à jour. */
-const VERSION = "defi-v1";
+const VERSION = "defi-v2";
 const ASSETS = [
   "./",
   "index.html",
