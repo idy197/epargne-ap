@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon Défi Épargne</title>
+<meta name="description" content="Deux mois sans dépenser : suis ton épargne BNP, tes rentrées d'argent et tes dépenses Wise.">
+<meta name="theme-color" content="#F2ECE0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121527" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Défi Épargne">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-arrow-in" viewBox="0 0 24 24"><path d="M12 4v13M6 11l6 6 6-6"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-arrow-out" viewBox="0 0 24 24"><path d="M12 20V7M6 13l6-6 6 6"/><path d="M5 4h14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Navigation principale">
+    <button class="tab" data-tab="accueil" aria-current="page"><svg><use href="#i-home"/></svg><span>Accueil</span></button>
+    <button class="tab" data-tab="journal"><svg><use href="#i-list"/></svg><span>Journal</span></button>
+    <button class="tab-add" id="addBtn" aria-label="Ajouter une entrée"><svg><use href="#i-plus"/></svg></button>
+    <button class="tab" data-tab="conseils"><svg><use href="#i-bulb"/></svg><span>Conseils</span></button>
+    <button class="tab" data-tab="reglages"><svg><use href="#i-gear"/></svg><span>Réglages</span></button>
+  </nav>
+</div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+  <form id="entryForm" method="dialog" novalidate>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="sheetTitle">Nouvelle entrée</h2>
+      <button type="button" class="icon-btn" id="sheetClose" aria-label="Fermer"><svg><use href="#i-close"/></svg></button>
+    </header>
+
+    <div class="seg" role="radiogroup" aria-label="Type d'entrée" id="typeSeg">
+      <label><input type="radio" name="type" value="in" checked><span>J'ai reçu</span></label>
+      <label><input type="radio" name="type" value="out"><span>J'ai dépensé</span></label>
+      <label><input type="radio" name="type" value="resist"><span>J'ai résisté</span></label>
+    </div>
+
+    <label class="amount-field">
+      <span class="sr-only">Montant en euros</span>
+      <input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="0,00" required>
+      <span class="amount-cur" aria-hidden="true">€</span>
+    </label>
+    <p class="field-error" id="amountError" hidden>Indique un montant supérieur à 0.</p>
+
+    <fieldset class="field" id="accountField">
+      <legend>Sur quel compte ?</legend>
+      <div class="seg seg-sm">
+        <label><input type="radio" name="account" value="bnp" checked><span>BNP</span></label>
+        <label><input type="radio" name="account" value="wise"><span>Wise</span></label>
+      </div>
+      <p class="hint warn" id="bnpWarn" hidden>Une dépense sur BNP casse ta série du jour. Note-la quand même : un compte honnête vaut mieux qu'un compte parfait.</p>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend id="sourceLegend">D'où vient l'argent ?</legend>
+      <div class="chips" id="sourceChips"></div>
+    </fieldset>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="label">Date</span>
+        <input type="date" id="date" name="date" required>
+      </label>
+    </div>
+    <label class="field">
+      <span class="label">Note <span class="muted">(facultatif)</span></span>
+      <input type="text" id="note" name="note" maxlength="80" placeholder="Ex. veste vendue sur Vinted">
+    </label>
+
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost danger" id="deleteEntry" hidden>Supprimer</button>
+      <button type="submit" class="btn primary" id="saveEntry">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
